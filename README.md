@@ -31,7 +31,7 @@ As someone pivoting from Supply Chain Management into Data Analytics & AI, I wan
 1. Make sure you have Python 3 installed
 2. Clone this repository:
    ```
-   git clone https://github.com/YOUR-USERNAME/budget-tracker.git
+   git clone https://github.com/ayeshashimu13/budget-tracker.git
    ```
 3. Navigate to the project folder:
    ```
@@ -48,16 +48,16 @@ As someone pivoting from Supply Chain Management into Data Analytics & AI, I wan
 ```
 --- Spending by Category ---
 
-  Category               Amount (BDT)   Percentage  Visual
-  Skincare & Beauty           4650.00        28.0%  ██████
-  Food & Drinks               3150.00        19.0%  ████
-  Bills & Utilities           3000.00        18.1%  ████
-  Shopping                    2950.00        17.7%  ████
-  Education                   2000.00        12.0%  ███
+  Category               Amount (DKK)   Percentage  Visual
+  Bills & Utilities           1050.00        27.2%  ██████
+  Skincare & Beauty            495.00        12.8%  ███
+  Shopping                     800.00        20.7%  █████
+  Food & Drinks                765.00        19.8%  ████
+  Transport                    624.00        16.2%  ████
 ```
 
 ## About Me
 
-**Ayesha Shimu** — BBA in Supply Chain Management, pivoting into Data Analytics & AI. Currently applying to MSc programmes in the UK including Edinburgh (AI for Business), Warwick (Business Analytics & AI), Leeds (Business Analytics), and Manchester (Data Science for Management).
+**Ayesha Shimu** — Based in Copenhagen, Denmark. BBA in Supply Chain Management, pivoting into Data Analytics & AI. Currently applying to MSc programmes in the UK including Edinburgh (AI for Business), Warwick (Business Analytics & AI), Leeds (Business Analytics), and Manchester (Data Science for Management).
 
 This project is part of my portfolio showcasing how AI and Python are empowering people from non-technical backgrounds to build real data skills.

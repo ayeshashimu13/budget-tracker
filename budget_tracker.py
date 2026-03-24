@@ -104,7 +104,7 @@ def add_expense():
 
     # Get amount
     try:
-        amount = float(input("Amount spent (BDT): "))
+        amount = float(input("Amount spent (DKK): "))
         if amount <= 0:
             print("  Amount must be positive!")
             return
@@ -114,7 +114,7 @@ def add_expense():
 
     # Save it
     save_expense(date, item, category, amount)
-    print(f"\n  Saved: {item} | {category} | BDT {amount:.2f} on {date}")
+    print(f"\n  Saved: {item} | {category} | DKK {amount:.2f} on {date}")
 
 # ============================================================
 # ANALYSIS FUNCTIONS
@@ -129,7 +129,7 @@ def view_all_expenses():
         return
 
     print("\n--- All Your Expenses ---\n")
-    print(f"  {'Date':<14} {'Item':<25} {'Category':<20} {'Amount (BDT)':>12}")
+    print(f"  {'Date':<14} {'Item':<25} {'Category':<20} {'Amount (DKK)':>12}")
     print(f"  {'-'*14} {'-'*25} {'-'*20} {'-'*12}")
 
     total = 0
@@ -163,7 +163,7 @@ def analyze_by_category():
     total_spending = sum(category_totals.values())
 
     print("\n--- Spending by Category ---\n")
-    print(f"  {'Category':<22} {'Amount (BDT)':>12} {'Percentage':>12}  Visual")
+    print(f"  {'Category':<22} {'Amount (DKK)':>12} {'Percentage':>12}  Visual")
     print(f"  {'-'*22} {'-'*12} {'-'*12}  {'-'*20}")
 
     for cat, amount in sorted_categories:
@@ -171,9 +171,9 @@ def analyze_by_category():
         bar = "█" * ceil(percentage / 5)  # Visual bar chart
         print(f"  {cat:<22} {amount:>12.2f} {percentage:>11.1f}%  {bar}")
 
-    print(f"\n  Total spending: BDT {total_spending:.2f}")
+    print(f"\n  Total spending: DKK {total_spending:.2f}")
     print(f"\n  Biggest category: {sorted_categories[0][0]} "
-          f"(BDT {sorted_categories[0][1]:.2f})")
+          f"(DKK {sorted_categories[0][1]:.2f})")
 
 def analyze_daily_average():
     """Calculates your average daily spending."""
@@ -194,9 +194,9 @@ def analyze_daily_average():
     average = total / num_days
 
     print("\n--- Daily Spending Summary ---\n")
-    print(f"  Total spent: BDT {total:.2f}")
+    print(f"  Total spent: DKK {total:.2f}")
     print(f"  Days tracked: {num_days}")
-    print(f"  Average daily spending: BDT {average:.2f}")
+    print(f"  Average daily spending: DKK {average:.2f}")
 
     # Find highest and lowest spending days
     daily_totals = {}
@@ -210,8 +210,8 @@ def analyze_daily_average():
     highest_day = max(daily_totals.items(), key=lambda x: x[1])
     lowest_day = min(daily_totals.items(), key=lambda x: x[1])
 
-    print(f"\n  Most expensive day: {highest_day[0]} (BDT {highest_day[1]:.2f})")
-    print(f"  Cheapest day: {lowest_day[0]} (BDT {lowest_day[1]:.2f})")
+    print(f"\n  Most expensive day: {highest_day[0]} (DKK {highest_day[1]:.2f})")
+    print(f"  Cheapest day: {lowest_day[0]} (DKK {lowest_day[1]:.2f})")
 
 def analyze_monthly_trends():
     """Shows spending trends by month - spot which months hit your wallet hardest."""
@@ -235,7 +235,7 @@ def analyze_monthly_trends():
             continue
 
     print("\n--- Monthly Spending Trends ---\n")
-    print(f"  {'Month':<20} {'Amount (BDT)':>12}  Visual")
+    print(f"  {'Month':<20} {'Amount (DKK)':>12}  Visual")
     print(f"  {'-'*20} {'-'*12}  {'-'*20}")
 
     max_amount = max(monthly_totals.values()) if monthly_totals else 1
@@ -248,8 +248,8 @@ def analyze_monthly_trends():
     if len(monthly_totals) > 1:
         avg_monthly = sum(monthly_totals.values()) / len(monthly_totals)
         most_expensive = max(monthly_totals.items(), key=lambda x: x[1])
-        print(f"\n  Average monthly spending: BDT {avg_monthly:.2f}")
-        print(f"  Most expensive month: {most_expensive[0]} (BDT {most_expensive[1]:.2f})")
+        print(f"\n  Average monthly spending: DKK {avg_monthly:.2f}")
+        print(f"  Most expensive month: {most_expensive[0]} (DKK {most_expensive[1]:.2f})")
 
 def search_expenses():
     """Search for specific expenses by keyword."""
@@ -271,7 +271,7 @@ def search_expenses():
         return
 
     print(f"\n--- Search Results for '{keyword}' ---\n")
-    print(f"  {'Date':<14} {'Item':<25} {'Category':<20} {'Amount (BDT)':>12}")
+    print(f"  {'Date':<14} {'Item':<25} {'Category':<20} {'Amount (DKK)':>12}")
     print(f"  {'-'*14} {'-'*25} {'-'*20} {'-'*12}")
 
     total = 0
@@ -279,7 +279,7 @@ def search_expenses():
         print(f"  {exp['Date']:<14} {exp['Item']:<25} {exp['Category']:<20} {exp['Amount']:>12.2f}")
         total += exp["Amount"]
 
-    print(f"\n  Found {len(results)} expense(s) totaling BDT {total:.2f}")
+    print(f"\n  Found {len(results)} expense(s) totaling DKK {total:.2f}")
 
 # ============================================================
 # SAMPLE DATA - For demonstration purposes
@@ -288,26 +288,26 @@ def search_expenses():
 def load_sample_data():
     """Loads sample expenses so you can see the analyzer in action right away."""
     sample_expenses = [
-        ("01-03-2026", "Biryani lunch", "Food & Drinks", 350),
-        ("01-03-2026", "CNG ride to campus", "Transport", 120),
-        ("02-03-2026", "Cerave Cleanser", "Skincare & Beauty", 1200),
-        ("02-03-2026", "Python course book", "Education", 800),
-        ("03-03-2026", "Coffee with friends", "Food & Drinks", 450),
-        ("03-03-2026", "Netflix subscription", "Entertainment", 500),
-        ("05-03-2026", "Grocery shopping", "Food & Drinks", 1500),
-        ("05-03-2026", "Pathao ride", "Transport", 200),
-        ("07-03-2026", "New kurta", "Shopping", 2500),
-        ("07-03-2026", "Sunscreen SPF 50", "Skincare & Beauty", 950),
-        ("10-03-2026", "Street food", "Food & Drinks", 150),
-        ("10-03-2026", "Electricity bill", "Bills & Utilities", 2000),
-        ("12-03-2026", "The Ordinary serum", "Skincare & Beauty", 1800),
-        ("15-03-2026", "Lunch with Jawad", "Food & Drinks", 600),
-        ("15-03-2026", "Bus fare", "Transport", 50),
-        ("18-03-2026", "Internet bill", "Bills & Utilities", 1000),
-        ("20-03-2026", "Niacinamide toner", "Skincare & Beauty", 700),
-        ("20-03-2026", "Chai and samosa", "Food & Drinks", 100),
-        ("22-03-2026", "New earrings", "Shopping", 450),
-        ("24-03-2026", "IELTS prep book", "Education", 1200),
+        ("01-03-2026", "Shawarma at Norreport", "Food & Drinks", 75),
+        ("01-03-2026", "Rejsekort top-up", "Transport", 200),
+        ("02-03-2026", "Cerave Cleanser", "Skincare & Beauty", 120),
+        ("02-03-2026", "Python course on Udemy", "Education", 95),
+        ("03-03-2026", "Coffee at Lagkagehuset", "Food & Drinks", 55),
+        ("03-03-2026", "Netflix subscription", "Entertainment", 99),
+        ("05-03-2026", "Netto grocery haul", "Food & Drinks", 350),
+        ("05-03-2026", "S-tog monthly pass", "Transport", 400),
+        ("07-03-2026", "Zara winter jacket", "Shopping", 600),
+        ("07-03-2026", "Sunscreen SPF 50", "Skincare & Beauty", 150),
+        ("10-03-2026", "Hotdog from street cart", "Food & Drinks", 40),
+        ("10-03-2026", "Electricity bill", "Bills & Utilities", 800),
+        ("12-03-2026", "The Ordinary serum", "Skincare & Beauty", 130),
+        ("15-03-2026", "Lunch with Jawad", "Food & Drinks", 180),
+        ("15-03-2026", "Bus fare", "Transport", 24),
+        ("18-03-2026", "Internet bill", "Bills & Utilities", 250),
+        ("20-03-2026", "Niacinamide toner", "Skincare & Beauty", 95),
+        ("20-03-2026", "Bubble tea at Tiger", "Food & Drinks", 65),
+        ("22-03-2026", "Earrings from Magasin", "Shopping", 200),
+        ("24-03-2026", "IELTS prep book", "Education", 250),
     ]
 
     print("\n  Loading sample data...")
